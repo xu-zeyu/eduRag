@@ -3,35 +3,59 @@
 
 配置来源优先级：环境变量 > config.{env}.yaml > config.yaml
 敏感信息（密钥/密码）只放在 .env 中
+
+使用方式：
+    from base.config import config
+
+    config.app.name          # 应用名
+    config.llm.api_key       # LLM API Key（从 .env 读取）
+    config.database.url      # 数据库连接串（自动拼接）
+    config.redis.host        # Redis 主机
+    config.milvus.host       # Milvus 主机（yaml 中新增，自动可用）
+
+在 yaml 中添加新配置后，无需修改代码，直接通过 config.xxx.yyy 访问。
+敏感字段只需在 _ENV_MAPPING 中添加一行映射。
 """
 
 import os
 from pathlib import Path
 
 import yaml
-from pydantic import Field
-from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # 路径常量
 BASE_DIR = Path(__file__).resolve().parent.parent
 CONFIG_DIR = BASE_DIR / "base"
+ENV_FILE = BASE_DIR / ".env"
 APP_ENV = os.getenv("APP_ENV", "dev")
 
 
-def _load_yaml() -> dict:
-    """加载并合并 yaml 配置"""
-    # 读取基础配置
-    with open(CONFIG_DIR / "config.yaml", encoding="utf-8") as f:
-        cfg = yaml.safe_load(f) or {}
+def _load_env_file() -> None:
+    """加载 .env 文件到环境变量（不覆盖已有的环境变量）"""
+    if not ENV_FILE.exists():
+        return
+    with open(ENV_FILE, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, _, value = line.partition("=")
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            os.environ.setdefault(key, value)
 
-    # 读取环境配置并合并
-    env_file = CONFIG_DIR / f"config.{APP_ENV}.yaml"
-    if env_file.exists():
-        with open(env_file, encoding="utf-8") as f:
-            env_cfg = yaml.safe_load(f) or {}
-        _deep_merge(cfg, env_cfg)
 
-    return cfg
+_load_env_file()
+
+
+# .env 环境变量名 -> yaml 配置路径的映射
+# 格式：ENV_VAR_NAME: (yaml_section, yaml_key)
+# 添加新的敏感配置时，只需在此处添加一行映射即可
+_ENV_MAPPING = {
+    "LLM_API_KEY": ("llm", "api_key"),
+    "DB_USERNAME": ("database", "username"),
+    "DB_PASSWORD": ("database", "password"),
+    "REDIS_PASSWORD": ("redis", "password"),
+}
 
 
 def _deep_merge(base: dict, override: dict) -> dict:
@@ -44,136 +68,77 @@ def _deep_merge(base: dict, override: dict) -> dict:
     return base
 
 
-# 预加载 yaml 配置
-_yaml = _load_yaml()
+def _load_yaml() -> dict:
+    """加载并合并 yaml 配置"""
+    with open(CONFIG_DIR / "config.yaml", encoding="utf-8") as f:
+        cfg = yaml.safe_load(f) or {}
+
+    env_file = CONFIG_DIR / f"config.{APP_ENV}.yaml"
+    if env_file.exists():
+        with open(env_file, encoding="utf-8") as f:
+            env_cfg = yaml.safe_load(f) or {}
+        _deep_merge(cfg, env_cfg)
+
+    return cfg
 
 
-class Config(BaseSettings):
+def _inject_env_vars(cfg: dict) -> dict:
+    """将 .env 中的敏感配置注入到 yaml 配置中"""
+    for env_var, (section, key) in _ENV_MAPPING.items():
+        value = os.getenv(env_var, "")
+        if value:
+            cfg.setdefault(section, {})[key] = value
+    return cfg
+
+
+def _compute_derived_values(cfg: dict) -> dict:
+    """计算派生配置值（如 database.url）"""
+    if "database" in cfg:
+        db = cfg["database"]
+        if "url" not in db and all(k in db for k in ["host", "port", "name"]):
+            username = db.get("username", "")
+            password = db.get("password", "")
+            db["url"] = f"mysql+pymysql://{username}:{password}@{db['host']}:{db['port']}/{db['name']}?charset=utf8mb4"
+    return cfg
+
+
+class AttrDict:
+    """支持点号访问的只读递归字典包装
+
+    将嵌套 dict 递归转换为可通过 config.xxx.yyy 方式访问的对象。
     """
-    应用配置
 
-    使用方式：
-        from base.setting import config
+    def __init__(self, data: dict):
+        for key, value in data.items():
+            if isinstance(value, dict):
+                value = AttrDict(value)
+            object.__setattr__(self, key, value)
 
-        config.app.name          # 应用名
-        config.llm.api_key       # LLM API Key（从 .env 读取）
-        config.database.url      # 数据库连接串（自动拼接）
-        config.redis.host        # Redis 主机
-    """
+    def __setattr__(self, name, value):
+        raise AttributeError("配置对象为只读，不支持修改")
 
-    model_config = SettingsConfigDict(
-        env_file=str(BASE_DIR / ".env"),
-        env_file_encoding="utf-8",
-        extra="ignore",
-    )
+    def __delattr__(self, name):
+        raise AttributeError("配置对象为只读，不支持删除")
 
-    # ---- 环境 ----
-    app_env: str = Field(default=APP_ENV)
+    def __repr__(self):
+        items = ", ".join(f"{k}={v!r}" for k, v in self.__dict__.items())
+        return f"AttrDict({items})"
 
-    # ---- 敏感配置（从 .env 读取）----
-    llm_api_key: str = Field(default="")
-    db_username: str = Field(default="")
-    db_password: str = Field(default="")
-    redis_password: str = Field(default="")
-
-    @property
-    def app(self):
-        """应用配置"""
-        return _AppConfig(**_yaml.get("app", {}))
-
-    @property
-    def llm(self):
-        """LLM 配置"""
-        cfg = _yaml.get("llm", {})
-        cfg["api_key"] = self.llm_api_key
-        return _LLMConfig(**cfg)
-
-    @property
-    def database(self):
-        """数据库配置"""
-        cfg = _yaml.get("database", {})
-        cfg["username"] = self.db_username
-        cfg["password"] = self.db_password
-        return _DatabaseConfig(**cfg)
-
-    @property
-    def redis(self):
-        """Redis 配置"""
-        cfg = _yaml.get("redis", {})
-        cfg["password"] = self.redis_password
-        return _RedisConfig(**cfg)
-
-    @property
-    def log(self):
-        """日志配置"""
-        return _LogConfig(**_yaml.get("log", {}))
+    def to_dict(self) -> dict:
+        """转回普通字典"""
+        result = {}
+        for key, value in self.__dict__.items():
+            if isinstance(value, AttrDict):
+                result[key] = value.to_dict()
+            else:
+                result[key] = value
+        return result
 
 
-# ---- 配置数据类 ----
-
-
-class _AppConfig:
-    def __init__(self, name: str = "EduRAG", port: int = 8080):
-        self.name = name
-        self.port = port
-
-
-class _LLMConfig:
-    def __init__(
-        self,
-        url: str = "",
-        model: str = "",
-        api_key: str = "",
-        temperature: float = 0.7,
-        max_tokens: int = 4096,
-    ):
-        self.url = url
-        self.model = model
-        self.api_key = api_key
-        self.temperature = temperature
-        self.max_tokens = max_tokens
-
-
-class _DatabaseConfig:
-    def __init__(
-        self,
-        host: str = "localhost",
-        port: int = 3306,
-        name: str = "",
-        username: str = "",
-        password: str = "",
-    ):
-        self.host = host
-        self.port = port
-        self.name = name
-        self.username = username
-        self.password = password
-
-    @property
-    def url(self) -> str:
-        """SQLAlchemy 连接串"""
-        return f"mysql+pymysql://{self.username}:{self.password}@{self.host}:{self.port}/{self.name}?charset=utf8mb4"
-
-
-class _RedisConfig:
-    def __init__(
-        self,
-        host: str = "localhost",
-        port: int = 6379,
-        password: str = "",
-        db: int = 0,
-    ):
-        self.host = host
-        self.port = port
-        self.password = password
-        self.db = db
-
-
-class _LogConfig:
-    def __init__(self, level: str = "INFO", file: str = "logs/app.log"):
-        self.level = level
-        self.file = file
-
+# 加载配置并注入环境变量
+_raw = _load_yaml()
+_inject_env_vars(_raw)
+_compute_derived_values(_raw)
 
 # 全局配置实例
-config = Config()
+config = AttrDict(_raw)
