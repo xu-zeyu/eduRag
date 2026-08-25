@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="0ebc2d1c-218e-4878-9b22-0b8b998809d4" name="更改" comment="">
+      <change afterPath="$PROJECT_DIR$/.env" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/EduRag.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/base/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/base/config.dev.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/base/config.prod.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/base/config.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/base/config.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/base/logger.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/etcd/member/snap/db" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/etcd/member/wal/0000000000000000-0000000000000000.wal" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data/000021.sst" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data/000027.sst" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data/000038.sst" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data/000040.log" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data/CURRENT" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data/IDENTITY" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data/LOCK" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data/LOG" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data/LOG.old.1786461960136823" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data/LOG.old.1786462147640406" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data/LOG.old.1786494163545310" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data/LOG.old.1786549929147744" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data/LOG.old.1786575585425347" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data/LOG.old.1786580741358864" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data/MANIFEST-000039" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data/OPTIONS-000036" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data/OPTIONS-000042" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data_meta_kv/000032.sst" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data_meta_kv/000036.sst" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data_meta_kv/000042.sst" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data_meta_kv/000044.log" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data_meta_kv/CURRENT" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data_meta_kv/IDENTITY" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data_meta_kv/LOCK" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data_meta_kv/LOG" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data_meta_kv/LOG.old.1786461960084221" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data_meta_kv/LOG.old.1786462147551483" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data_meta_kv/LOG.old.1786494163458846" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data_meta_kv/LOG.old.1786549929027090" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data_meta_kv/LOG.old.1786575585319547" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data_meta_kv/LOG.old.1786580741255257" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data_meta_kv/MANIFEST-000043" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data_meta_kv/OPTIONS-000040" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/milvus/rdb_data_meta_kv/OPTIONS-000046" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/minio/.minio.sys/buckets/.bloomcycle.bin/xl.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/minio/.minio.sys/buckets/.usage-cache.bin/xl.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/minio/.minio.sys/buckets/.usage.json/xl.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/minio/.minio.sys/buckets/a-bucket/.metadata.bin/xl.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/minio/.minio.sys/buckets/a-bucket/.usage-cache.bin/xl.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/minio/.minio.sys/config/config.json/xl.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/minio/.minio.sys/config/iam/format.json/xl.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/minio/.minio.sys/format.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/minio/.minio.sys/pool.bin/xl.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/minio/a-bucket/files/insert_log/468310333242739650/468310333242739651/468310333243954795/0/468310333243954805/xl.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/minio/a-bucket/files/insert_log/468310333242739650/468310333242739651/468310333243954795/1/468310333243954800/xl.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/minio/a-bucket/files/insert_log/468310333242739650/468310333242739651/468310333243954795/100/468310333243954801/xl.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/minio/a-bucket/files/insert_log/468310333242739650/468310333242739651/468310333243954795/101/468310333243954802/xl.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/minio/a-bucket/files/insert_log/468310333242739650/468310333242739651/468310333243954795/102/468310333243954803/0f2b736e-a735-477e-a9a5-dc01313bca71/part.1" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/minio/a-bucket/files/insert_log/468310333242739650/468310333242739651/468310333243954795/102/468310333243954803/xl.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/minio/a-bucket/files/insert_log/468310333242739650/468310333242739651/468310333243954795/103/468310333243954806/xl.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/minio/a-bucket/files/insert_log/468310333242739650/468310333242739651/468310333243954795/104/468310333243954798/xl.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/minio/a-bucket/files/insert_log/468310333242739650/468310333242739651/468310333243954795/105/468310333243954799/xl.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/minio/a-bucket/files/insert_log/468310333242739650/468310333242739651/468310333243954795/106/468310333243954807/xl.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/minio/a-bucket/files/insert_log/468310333242739650/468310333242739651/468310333243954795/107/468310333243954808/xl.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/minio/a-bucket/files/insert_log/468310333242739650/468310333242739651/468310333243954795/108/468310333243954804/xl.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/minio/a-bucket/files/stats_log/468310333242739650/468310333242739651/468310333243954795/100/468310333243954809/xl.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volumes/redis/dump.rdb" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2
+}</component>
+  <component name="ProjectId" id="3ILjwPnH3LJNUrvQuWvdiGH7BV5" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Python.main.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "/Users/xuzeyu/Documents/python_zy/EduRag",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
+      <recent name="$PROJECT_DIR$/base" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
+      <recent name="$PROJECT_DIR$/base" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="main" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="EduRag" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/main.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.main" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-1632447f56bf-JavaScript-PY-243.26574.109" />
+        <option value="bundled-python-sdk-63635adfcd5c-4df51de95216-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-243.26574.109" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="应用程序级" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="默认任务">
+      <changelist id="0ebc2d1c-218e-4878-9b22-0b8b998809d4" name="更改" comment="" />
+      <created>1787550980873</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1787550980873</updated>
+      <workItem from="1787550981875" duration="4862000" />
+      <workItem from="1787563905336" duration="11961000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="com.intellij.fileTypeFactory" implementationName=".env" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/EduRag$main.coverage" NAME="main 覆盖结果" MODIFIED="1787621165412" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+  </component>
+</project>
