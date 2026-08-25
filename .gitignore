@@ -1,0 +1,10 @@
+# Environment variables
+.env
+.env.*
+
+# YAML files
+*.yaml
+*.yml
+
+# IDE
+.idea/
