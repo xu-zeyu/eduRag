@@ -21,3 +21,19 @@
 2026-08-25 17:35:38,020 - EduRAG - INFO - 处理文档: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/LLM基础知识.pdf, 使用切分器: ChineseRecursive
 2026-08-25 17:35:38,021 - EduRAG - INFO - 处理文档: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/人工智能就业课课程大纲.md, 使用切分器: Markdown
 2026-08-25 17:35:38,022 - EduRAG - INFO - 子块数量: 100
+2026-08-26 09:37:46,358 - EduRAG - INFO - 成功加载文件: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/LLM基础知识.pdf
+2026-08-26 09:37:46,359 - EduRAG - INFO - 成功加载文件: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/人工智能就业课课程大纲.md
+2026-08-26 09:37:46,509 - EduRAG - INFO - 成功加载文件: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/LLM基础知识.pdf
+2026-08-26 09:37:46,509 - EduRAG - INFO - 成功加载文件: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/人工智能就业课课程大纲.md
+2026-08-26 09:37:46,509 - EduRAG - INFO - 加载的文档数量: 2
+2026-08-26 09:37:46,509 - EduRAG - INFO - 处理文档: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/LLM基础知识.pdf, 使用切分器: ChineseRecursive
+2026-08-26 09:37:46,510 - EduRAG - INFO - 处理文档: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/人工智能就业课课程大纲.md, 使用切分器: Markdown
+2026-08-26 09:37:46,511 - EduRAG - INFO - 子块数量: 100
+2026-08-26 09:38:03,613 - EduRAG - INFO - 成功加载文件: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/LLM基础知识.pdf
+2026-08-26 09:38:03,614 - EduRAG - INFO - 成功加载文件: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/人工智能就业课课程大纲.md
+2026-08-26 09:38:03,760 - EduRAG - INFO - 成功加载文件: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/LLM基础知识.pdf
+2026-08-26 09:38:03,760 - EduRAG - INFO - 成功加载文件: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/人工智能就业课课程大纲.md
+2026-08-26 09:38:03,760 - EduRAG - INFO - 加载的文档数量: 2
+2026-08-26 09:38:03,760 - EduRAG - INFO - 处理文档: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/LLM基础知识.pdf, 使用切分器: ChineseRecursive
+2026-08-26 09:38:03,761 - EduRAG - INFO - 处理文档: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/人工智能就业课课程大纲.md, 使用切分器: Markdown
+2026-08-26 09:38:03,762 - EduRAG - INFO - 子块数量: 100

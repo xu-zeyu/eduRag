@@ -200,7 +200,7 @@ for d in docs:
 chunks = process_documents(config.DATA_DIR)  # 内部会再次读取
 print(f"子块数量: {len(chunks)}")
 if chunks:
-    c = chunks[0]
+    c = chunks[1]
     print(f"样例子块 metadata: {c.page_content}")
     assert c.metadata.get("parent_id"), "parent_id 缺失"
     assert c.metadata.get("parent_content"), "parent_content 缺失"
