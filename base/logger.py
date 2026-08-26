@@ -8,7 +8,9 @@ from .config import config
 
 def setup_logging() -> logging.Logger:
     """配置并返回日志器"""
-    log_file = config.log.file
+    # 使用绝对路径，基于项目根目录
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    log_file = os.path.join(base_dir, config.log.file)
 
     # 创建日志目录
     os.makedirs(os.path.dirname(log_file), exist_ok=True)

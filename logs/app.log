@@ -1,0 +1,23 @@
+2026-08-25 16:07:35,200 - EduRAG - WARNING - 不支持的文件类型: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/LLM基础知识.pdf
+2026-08-25 16:12:53,739 - EduRAG - ERROR - 加载文件 /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/LLM基础知识.pdf 失败: No module named 'rapidocr_onnxruntime'
+2026-08-25 16:12:53,740 - EduRAG - INFO - 成功加载文件: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/人工智能就业课课程大纲.md
+2026-08-25 16:17:19,845 - EduRAG - INFO - 成功加载文件: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/LLM基础知识.pdf
+2026-08-25 16:17:19,846 - EduRAG - INFO - 成功加载文件: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/人工智能就业课课程大纲.md
+2026-08-25 17:23:05,495 - EduRAG - INFO - 成功加载文件: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/LLM基础知识.pdf
+2026-08-25 17:23:05,496 - EduRAG - INFO - 成功加载文件: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/人工智能就业课课程大纲.md
+2026-08-25 17:23:23,123 - EduRAG - INFO - 成功加载文件: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/LLM基础知识.pdf
+2026-08-25 17:23:23,124 - EduRAG - INFO - 成功加载文件: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/人工智能就业课课程大纲.md
+2026-08-25 17:23:23,274 - EduRAG - INFO - 成功加载文件: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/LLM基础知识.pdf
+2026-08-25 17:23:23,274 - EduRAG - INFO - 成功加载文件: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/人工智能就业课课程大纲.md
+2026-08-25 17:23:23,274 - EduRAG - INFO - 加载的文档数量: 2
+2026-08-25 17:23:23,274 - EduRAG - INFO - 处理文档: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/LLM基础知识.pdf, 使用切分器: ChineseRecursive
+2026-08-25 17:23:23,275 - EduRAG - INFO - 处理文档: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/人工智能就业课课程大纲.md, 使用切分器: Markdown
+2026-08-25 17:23:23,276 - EduRAG - INFO - 子块数量: 100
+2026-08-25 17:35:37,868 - EduRAG - INFO - 成功加载文件: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/LLM基础知识.pdf
+2026-08-25 17:35:37,868 - EduRAG - INFO - 成功加载文件: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/人工智能就业课课程大纲.md
+2026-08-25 17:35:38,019 - EduRAG - INFO - 成功加载文件: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/LLM基础知识.pdf
+2026-08-25 17:35:38,020 - EduRAG - INFO - 成功加载文件: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/人工智能就业课课程大纲.md
+2026-08-25 17:35:38,020 - EduRAG - INFO - 加载的文档数量: 2
+2026-08-25 17:35:38,020 - EduRAG - INFO - 处理文档: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/LLM基础知识.pdf, 使用切分器: ChineseRecursive
+2026-08-25 17:35:38,021 - EduRAG - INFO - 处理文档: /Users/xuzeyu/Documents/python_zy/EduRag/rag_qa/data/ai_data/人工智能就业课课程大纲.md, 使用切分器: Markdown
+2026-08-25 17:35:38,022 - EduRAG - INFO - 子块数量: 100

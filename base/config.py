@@ -27,7 +27,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 CONFIG_DIR = BASE_DIR / "base"
 ENV_FILE = BASE_DIR / ".env"
 APP_ENV = os.getenv("APP_ENV", "dev")
-
+DATA_DIR = os.path.join(BASE_DIR, 'rag_qa/data')
 
 def _load_env_file() -> None:
     """加载 .env 文件到环境变量（不覆盖已有的环境变量）"""
@@ -107,7 +107,6 @@ class AttrDict:
 
     将嵌套 dict 递归转换为可通过 config.xxx.yyy 方式访问的对象。
     """
-
     def __init__(self, data: dict):
         for key, value in data.items():
             if isinstance(value, dict):
@@ -140,5 +139,21 @@ _raw = _load_yaml()
 _inject_env_vars(_raw)
 _compute_derived_values(_raw)
 
+# 全局配置数据
+attrDict = AttrDict(_raw)
+
+class Config(AttrDict):
+    """配置类，继承 AttrDict 以支持 yaml 配置的点号访问"""
+    def __init__(self):
+        # 先初始化 AttrDict（包含 yaml 配置）
+        super().__init__(_raw)
+        
+        # 然后设置路径常量
+        object.__setattr__(self, 'PROJECT_ROOT', str(BASE_DIR))
+        object.__setattr__(self, 'LOG_DIR', str(BASE_DIR / 'logs'))
+        object.__setattr__(self, 'DATA_DIR', DATA_DIR)
+        object.__setattr__(self, 'MODELS_DIR', str(BASE_DIR / 'rag_qa/models'))
+        object.__setattr__(self, 'EDU_DOCUMENT_LOADERS_DIR', str(BASE_DIR / 'rag_qa/edu_document_loaders'))
+
 # 全局配置实例
-config = AttrDict(_raw)
+config = Config()
